@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+
+actor "Paciente" as Paciente
+actor "Médico" as Medico
+actor "Recepcionista" as Recepcionista
+actor "Administrador" as Admin
+
+rectangle "Sistema Agencia Médica" {
+  usecase "Gestionar Citas" as UC_Citas
+  usecase "Gestionar Historial Médico" as UC_Historial
+  usecase "Gestionar Usuarios" as UC_Usuarios
+  usecase "Generar Reportes" as UC_Reportes
+  usecase "Gestionar Horarios" as UC_Horarios
+
+  Paciente -- UC_Citas
+  Paciente -- UC_Historial
+
+  Medico -- UC_Citas
+  Medico -- UC_Historial
+
+  Recepcionista -- UC_Citas
+  Recepcionista -- UC_Horarios
+  
+  Admin -- UC_Usuarios
+  Admin -- UC_Reportes
+  Admin -- UC_Horarios
+}
+@enduml

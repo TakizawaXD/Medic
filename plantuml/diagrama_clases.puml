@@ -1,0 +1,65 @@
+@startuml
+
+class Usuario {
+  +UUID id
+  +String nombre
+  +String email
+  +String password_hash
+  +Role rol
+}
+
+class Paciente {
+  +UUID id
+  +Date fecha_nacimiento
+  +String telefono
+}
+
+class Medico {
+  +UUID id
+  +String cedula_profesional
+}
+
+class Especialidad {
+  +UUID id
+  +String nombre
+}
+
+class Horario {
+  +UUID id
+  +DayOfWeek dia_semana
+  +Time hora_inicio
+  +Time hora_fin
+}
+
+class Cita {
+  +UUID id
+  +Timestamp fecha_hora
+  +String motivo
+  +CitaStatus estado
+}
+
+class HistorialMedico {
+  +UUID id
+  +String diagnostico
+  +String notas
+}
+
+class Archivo {
+  +UUID id
+  +String url
+  +String tipo_mime
+}
+
+Usuario <|-- Paciente
+Usuario <|-- Medico
+
+Medico "1" -- "*" Especialidad : "tiene"
+Medico "1" -- "*" Horario : "tiene"
+
+Paciente "1" -- "*" Cita : "solicita"
+Medico "1" -- "*" Cita : "atiende"
+
+Cita "1" -- "1" HistorialMedico : "genera"
+HistorialMedico "*" -- "*" Archivo : "adjunta"
+
+@enduml
